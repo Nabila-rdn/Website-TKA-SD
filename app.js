@@ -68,7 +68,7 @@ if(!Q||Q.id!=id)Q=newQ(id,k,prep(s));
 draw()}
 function draw(){const{s,done,res}=Q,sc=score();
 $('#app').innerHTML=hdr(esc(s.name))+`<div class="bar row sp"><div><span class="mu">Sisa waktu</span><div class="time" id="tm">${fmt(Q.left)}</div></div>
-${done?'':`<div class="row">Menit: <input type="number" id="mn" min="1" value="${Q.mn||30}"><button class="g" data-do="tstart">${Q.iv?'Reset':'Mulai'}</button></div>`}
+${done?'':`<div class="row">Menit: <input type="number" id="mn" min="1" value="${Q.mn||Math.max(30,Math.ceil(Q.s.qs.length*.9))}"><button class="g" data-do="tstart">${Q.iv?'Reset':'Mulai'}</button></div>`}
 <button data-do="${done?'redraw':'submit'}" ${done?'style="display:none"':''}>Kirim jawaban</button></div>
 ${done?`<div class="card"><h2>Jawaban terkirim </h2><div class="stat"><div style="background:var(--okb);color:var(--ok)">${sc.ok}<br><small>Benar</small></div><div style="background:var(--nob);color:var(--no)">${sc.no}<br><small>Salah</small></div></div><p>Nilai: <b>${Math.round(sc.ok/s.qs.length*100)}</b> / 100</p>${res?'':'<button data-do="showres">Lihat hasil</button>'}${sc.no?' <button class="g" data-do="retry">Ulangi yang salah</button>':''} <button class="g" data-do="finish">Selesai</button></div>`:''}
 ${s.qs.map((q,i)=>qH(q,i)).join('')}`;
