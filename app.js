@@ -102,7 +102,7 @@ mk=function(t){let o='',b=[];for(const l of t.split('\n')){if(l[0]=='@'){o+=_mk(
 function mergeB(){D.sets=D.sets||{};for(const k in PK){D.sets[k]=[...PK[k].map((x,i)=>({id:'b-'+k+'-'+i,name:x.n,builtin:1,qs:x.p.flatMap(parse)})),...(D.sets[k]||[]).filter(s=>!s.builtin)]}}
 
 const hdr=t=>`<nav class="crumbs"><button class="link" data-do="back">← Kembali</button><button class="link" data-do="home">Beranda</button></nav><h2>${t}</h2>`;
-const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>');
 const ico=n=>`<span class="ico">${ICON[n]||ICON.kata}</span>`;
 const hc=(go,cls,ic,t,sub)=>`<button class="hc ${cls}" data-go="${go}">${ico(ic)}<span class="hct">${t}<small>${sub}</small></span></button>`;
 const GC={};
@@ -114,10 +114,11 @@ else if(r=='th')viewTH();else if(r.startsWith('tl:'))viewTL(r.slice(3));else if(
 else if(r.startsWith('list:'))viewList(r.slice(5));else if(r.startsWith('quiz:'))viewQuiz(r.slice(5))}
 function viewMH(){const sec=s=>`<h3 class="sec">${NAMA[s]}</h3><div class="bgrid">${MATERI[s].map((b,ci)=>`<button class="bc ${s}" data-go="bab:${s}|${ci}">${ico(b.ic)}<span><b>${esc(b.t)}</b><small>${b.sub.length} materi · 3 latihan</small></span></button>`).join('')}</div>`;$('#app').innerHTML=hdr('Materi')+sec('indo')+sec('mtk')}
 function viewBab(r){const[s,ci]=r.split('|'),b=MATERI[s][+ci];$('#app').innerHTML=hdr(esc(b.t))+`<p class="mu">${NAMA[s]}</p><h3 class="sec">Materi</h3><div class="sgrid">${b.sub.map((x,si)=>`<button class="sc" style="--d:${si*70}ms" data-go="read:${s}|${ci}|${si}">${ico(x.ic)}<b>${esc(x.t)}</b><small>${x.cards.length} kartu</small></button>`).join('')}</div><h3 class="sec">Latihan soal bab ini</h3><div class="lgrid">${[1,2,3].map(l=>`<button class="lc lv${l}" data-go="quiz:gen|L-${s}-${ci}-${l}"><b>${LV[l].n}</b><span>${LV[l].c}</span><small>10 soal</small></button>`).join('')}</div>`}
-function cardH(c,i){const d=`style="--d:${i*90}ms"`,h=t=>t?`<h3>${esc(t)}</h3>`:'';
+function cardH(c,i){const d=`style="--d:${Math.min(i,4)*90}ms"`,h=t=>t?`<h3>${esc(t)}</h3>`:'';
 if(c.k=='def')return`<section class="mc def" ${d}>${h(c.h||'Kenalan dulu')}<p>${md(c.p)}</p></section>`;
 if(c.k=='ex')return`<section class="mc ex" ${d}>${h(c.h||'Contoh')}${c.l.map(x=>`<p>${md(x)}</p>`).join('')}</section>`;
 if(c.k=='steps')return`<section class="mc st" ${d}>${h(c.h||'Langkah-langkah')}<ol>${c.l.map(x=>`<li>${md(x)}</li>`).join('')}</ol></section>`;
+if(c.k=='work')return`<section class="mc wk" ${d}><b class="tg">Contoh dikerjakan</b>${h(c.h)}<p class="soal">${md(c.soal)}</p><ol>${c.s.map(([j,isi,f])=>`<li><b>${md(j)}</b>${[].concat(isi).map(x=>`<p>${md(x)}</p>`).join('')}${f?`<div class="gbr">${FIG[f]}</div>`:''}</li>`).join('')}</ol>${c.hasil?`<p class="hasil">${md(c.hasil)}</p>`:''}</section>`;
 if(c.k=='tip')return`<section class="mc tip" ${d}><b class="tg">Ingat!</b><p>${md(c.p)}</p></section>`;
 if(c.k=='cmp')return`<section class="mc cm" ${d}>${h(c.h)}<div class="flips">${[c.a,c.b].map(x=>`<button class="flipc" data-flip><span class="ff"><b>${esc(x[0])}</b><small>ketuk untuk membalik</small></span><span class="fb">${md(x[1])}</span></button>`).join('')}</div></section>`;
 if(c.k=='fig')return`<section class="mc fg2" ${d}>${h(c.h)}${FIG[c.f]||''}</section>`;

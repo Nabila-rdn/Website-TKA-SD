@@ -98,3 +98,8 @@ code{background:var(--bd);padding:1px 5px;border-radius:3px}
 .fl{fill:var(--tx);font:13px "Atkinson Hyperlegible",system-ui,sans-serif;text-anchor:start}
 @media(prefers-reduced-motion:reduce){.ico,.sc,.mc{animation:none}.flipc .ff,.flipc .fb{transition:none}}
 @media(max-width:480px){.lgrid{grid-template-columns:1fr}.flips{grid-template-columns:1fr}}
+/* contoh dikerjakan */
+.wk ol{margin:10px 0 0;padding-left:1.3em}.wk li{margin:12px 0}.wk li p{margin:.2em 0}.wk .soal{padding:10px 12px;background:var(--c1);border-radius:8px}
+.wk .hasil{padding:10px 12px;background:var(--okb);border:1.5px solid var(--ok);border-radius:8px}.gbr{overflow-x:auto;margin:8px 0}
+mark{background:var(--c2);color:inherit;border-bottom:2px solid var(--d2);padding:0 3px;border-radius:3px}
+.pick{fill:var(--okb);stroke:var(--ok);stroke-width:3}.skip{fill:var(--sf);stroke:var(--bd);stroke-width:2}
